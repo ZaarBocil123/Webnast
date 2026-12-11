@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MiniWeb Studio — jasa pembuatan website sederhana, modern, dan ramah di kantong.">
+  <meta name="theme-color" content="#17191d">
+  <title>MiniWeb Studio — Website Simpel, Terlihat Profesional</title>
+  <style>
+    :root {
+      --bg: #111316;
+      --panel: #191c21;
+      --panel-2: #20242a;
+      --text: #f3f4f6;
+      --muted: #a5abb5;
+      --line: rgba(255,255,255,.09);
+      --accent: #d1d5db;
+      --white: #fff;
+      --radius: 20px;
+      --max: 1120px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .container { width: min(var(--max), calc(100% - 40px)); margin-inline: auto; }
+    .topbar {
+      position: sticky; top: 0; z-index: 20; backdrop-filter: blur(16px);
+      background: rgba(17,19,22,.84); border-bottom: 1px solid var(--line);
+    }
+    .nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; font-weight: 800; letter-spacing: -.4px; }
+    .brand-mark {
+      width: 35px; height: 35px; border-radius: 11px; display: grid; place-items: center;
+      background: linear-gradient(145deg,#f4f4f5,#777e89); color: #111316; font-weight: 900;
+    }
+    .nav-links { display: flex; align-items: center; gap: 25px; color: var(--muted); font-size: 14px; }
+    .nav-links a:hover { color: var(--white); }
+    .menu-btn { display: none; border: 1px solid var(--line); background: var(--panel); color: var(--text); border-radius: 10px; padding: 8px 12px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      border: 1px solid transparent; border-radius: 999px; padding: 12px 19px;
+      font-weight: 700; font-size: 14px; transition: .2s ease; cursor: pointer;
+    }
+    .btn-primary { background: #f1f2f4; color: #15171a; }
+    .btn-primary:hover { background: #d4d7dc; transform: translateY(-2px); }
+    .btn-secondary { border-color: var(--line); color: var(--text); background: rgba(255,255,255,.025); }
+    .btn-secondary:hover { background: rgba(255,255,255,.08); }
+    .hero { padding: 96px 0 76px; overflow: hidden; position: relative; }
+    .hero:before {
+      content: ""; position: absolute; width: 480px; height: 480px; border-radius: 50%;
+      background: radial-gradient(circle,rgba(180,188,201,.13),transparent 68%);
+      top: -170px; right: -100px; pointer-events: none;
+    }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: #c5cad2; font-size: 12px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; }
+    .eyebrow:before { content: ""; width: 22px; height: 1px; background: #aeb4bf; }
+    h1 { font-size: clamp(42px,7vw,76px); line-height: 1.04; letter-spacing: -3.5px; max-width: 790px; margin: 22px 0; }
+    h1 span { color: #9299a4; }
+    .hero-copy { color: var(--muted); max-width: 590px; font-size: 17px; margin-bottom: 30px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 24px; margin-top: 48px; color: #aeb4bf; font-size: 13px; }
+    .hero-meta strong { color: var(--text); display: block; font-size: 18px; }
+    section { padding: 78px 0; }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 30px; }
+    .section-head h2 { font-size: clamp(29px,4vw,43px); letter-spacing: -1.5px; line-height: 1.15; margin: 12px 0 0; }
+    .section-head p { color: var(--muted); max-width: 430px; margin: 0; }
+    .grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
+    .card {
+      background: linear-gradient(150deg,rgba(255,255,255,.045),rgba(255,255,255,.012));
+      border: 1px solid var(--line); border-radius: var(--radius); padding: 25px;
+    }
+    .card-icon { width: 43px; height: 43px; display: grid; place-items: center; border-radius: 13px; background: #292e36; color: #e8eaf0; font-size: 19px; margin-bottom: 22px; }
+    .card h3 { margin: 0 0 9px; font-size: 18px; }
+    .card p { margin: 0; color: var(--muted); font-size: 14px; }
+    .price { font-size: 28px; letter-spacing: -1px; font-weight: 800; margin: 18px 0 4px; }
+    .price small { font-size: 12px; color: var(--muted); font-weight: 500; letter-spacing: 0; }
+    .tag { display: inline-block; padding: 5px 10px; border-radius: 99px; background: rgba(255,255,255,.07); color: #d5d9e0; font-size: 11px; font-weight: 700; }
+    .portfolio-card { padding: 0; overflow: hidden; }
+    .mock {
+      min-height: 190px; padding: 17px; background: linear-gradient(135deg,#343a43,#181b20);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .mock-window { width: 88%; background: #f0f1f3; color: #1b1d21; border-radius: 10px; padding: 13px; box-shadow: 0 15px 40px #0005; }
+    .mock-bar { height: 6px; width: 45%; background: #9da3ad; border-radius: 8px; margin-bottom: 12px; }
+    .mock-line { height: 7px; background: #c7cbd1; border-radius: 8px; margin: 7px 0; width: 75%; }
+    .mock-line.short { width: 45%; }
+    .mock-button { width: 65px; height: 17px; border-radius: 6px; background: #343a43; margin-top: 12px; }
+    .portfolio-info { padding: 21px; }
+    .portfolio-info h3 { margin: 0 0 5px; font-size: 17px; }
+    .portfolio-info p { margin: 0; color: var(--muted); font-size: 13px; }
+    .about { display: grid; grid-template-columns: .9fr 1.1fr; gap: 40px; align-items: center; }
+    .about-panel { min-height: 300px; border-radius: 24px; border: 1px solid var(--line); background: radial-gradient(circle at 50% 30%,#454c57,#20242a 58%,#171a1f); display: grid; place-items: center; text-align: center; padding: 30px; }
+    .about-logo { width: 90px; height: 90px; border-radius: 25px; background: linear-gradient(145deg,#f1f2f4,#777f8a); color: #17191d; display: grid; place-items: center; font-size: 40px; font-weight: 900; margin: 0 auto 17px; }
+    .about h2 { font-size: clamp(29px,4vw,43px); line-height: 1.15; letter-spacing: -1.5px; margin: 12px 0; }
+    .about p { color: var(--muted); }
+    .checks { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 22px; }
+    .checks span { color: #d8dce3; font-size: 14px; }
+    .checks span:before { content: "✓"; color: #f1f2f4; margin-right: 9px; }
+    .contact-box { background: linear-gradient(130deg,#252a32,#171a1f); border: 1px solid var(--line); border-radius: 26px; padding: clamp(25px,5vw,52px); display: flex; justify-content: space-between; align-items: center; gap: 25px; }
+    .contact-box h2 { font-size: clamp(28px,4vw,42px); line-height: 1.15; letter-spacing: -1.4px; margin: 0 0 12px; }
+    .contact-box p { color: var(--muted); margin: 0; max-width: 540px; }
+    footer { padding: 28px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 15px; flex-wrap: wrap; }
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    @media (max-width: 760px) {
+      .container { width: min(100% - 30px,var(--max)); }
+      .nav { min-height: 64px; }
+      .menu-btn { display: block; }
+      .nav-links {
+        display: none; position: absolute; top: 64px; left: 15px; right: 15px; padding: 17px;
+        background: #1a1d22; border: 1px solid var(--line); border-radius: 15px; flex-direction: column; align-items: stretch; gap: 15px;
+      }
+      .nav-links.open { display: flex; }
+      .nav-links .btn { width: 100%; }
+      .hero { padding: 72px 0 55px; }
+      h1 { letter-spacing: -2.2px; }
+      .hero-copy { font-size: 15px; }
+      section { padding: 58px 0; }
+      .section-head { display: block; }
+      .section-head p { margin-top: 13px; }
+      .grid { grid-template-columns: 1fr; }
+      .about { grid-template-columns: 1fr; gap: 25px; }
+      .about-panel { min-height: 230px; }
+      .contact-box { align-items: flex-start; flex-direction: column; }
+      .contact-box .btn { width: 100%; }
+      .hero-meta { gap: 18px; margin-top: 35px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <!-- GANTI nomor WhatsApp pada variabel WHATSAPP_NUMBER di bagian JavaScript bawah. -->
+  <header class="topbar">
+    <div class="container nav">
+      <a class="brand" href="#home" aria-label="MiniWeb Studio beranda">
+        <span class="brand-mark">M</span><span>MiniWeb <span style="color:#9299a4">Studio</span></span>
+      </a>
+      <button class="menu-btn" id="menuBtn" aria-label="Buka menu" aria-expanded="false">☰</button>
+      <nav class="nav-links" id="navLinks">
+        <a href="#layanan">Layanan</a>
+        <a href="#harga">Harga</a>
+        <a href="#portfolio">Portofolio</a>
+        <a href="#tentang">Tentang</a>
+        <a class="btn btn-primary" href="#kontak">Hubungi kami ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container">
+        <span class="eyebrow">Digital studio • Indonesia</span>
+        <h1>Website simpel,<br><span>terlihat profesional.</span></h1>
+        <p class="hero-copy">Kami membantu usaha kecil, komunitas, dan kreator tampil lebih profesional melalui website yang modern, ringan, dan nyaman dibuka dari HP.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#kontak">Mulai konsultasi ↗</a>
+          <a class="btn btn-secondary" href="#portfolio">Lihat contoh karya</a>
+        </div>
+        <div class="hero-meta">
+          <div><strong>Mobile-first</strong>Nyaman di layar HP</div>
+          <div><strong>Minimalis</strong>Desain bersih dan rapi</div>
+          <div><strong>Ramah budget</strong>Paket sesuai kebutuhan</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="layanan">
+      <div class="container">
+        <div class="section-head reveal">
+          <div><span class="eyebrow">Apa yang kami buat</span><h2>Layanan untuk kebutuhan digitalmu.</h2></div>
+          <p>Mulai dari halaman profil sederhana sampai katalog produk. Pilih layanan yang paling sesuai dengan kebutuhanmu.</p>
+        </div>
+        <div class="grid">
+          <article class="card reveal"><div class="card-icon">▣</div><h3>Website Profil</h3><p>Perkenalkan usaha, layanan, lokasi, dan informasi kontak dalam satu halaman yang rapi.</p></article>
+          <article class="card reveal"><div class="card-icon">▤</div><h3>Menu Digital</h3><p>Tampilkan daftar menu, deskripsi, dan harga agar pelanggan mudah melihat pilihan.</p></article>
+          <article class="card reveal"><div class="card-icon">◇</div><h3>Katalog Produk</h3><p>Susun produk dalam tampilan yang mudah dibaca, lengkap dengan tombol untuk bertanya.</p></article>
+          <article class="card reveal"><div class="card-icon">⌘</div><h3>Website Komunitas</h3><p>Halaman informasi komunitas, kegiatan, tautan penting, dan media sosial.</p></article>
+          <article class="card reveal"><div class="card-icon">✳</div><h3>Portofolio Pribadi</h3><p>Website sederhana untuk menampilkan karya, keahlian, dan profil kreator.</p></article>
+          <article class="card reveal"><div class="card-icon">⚙</div><h3>Perbaikan Tampilan</h3><p>Bantuan merapikan layout, teks, warna, dan tampilan mobile pada website sederhana.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="harga">
+      <div class="container">
+        <div class="section-head reveal">
+          <div><span class="eyebrow">Paket layanan</span><h2>Harga jelas, mulai sederhana.</h2></div>
+          <p>Harga berikut adalah harga perkenalan. Detail akhir disepakati sebelum pengerjaan dimulai.</p>
+        </div>
+        <div class="grid">
+          <article class="card reveal">
+            <span class="tag">Paling sederhana</span><h3 style="margin-top:16px">Starter</h3>
+            <div class="price">Rp25.000 <small>/ mulai</small></div>
+            <p>Landing page satu halaman, informasi dasar, dan tampilan mobile.</p>
+          </article>
+          <article class="card reveal" style="border-color:rgba(255,255,255,.24)">
+            <span class="tag">Pilihan populer</span><h3 style="margin-top:16px">Business</h3>
+            <div class="price">Rp35.000 <small>/ mulai</small></div>
+            <p>Profil usaha atau menu digital dengan beberapa bagian dan tombol kontak.</p>
+          </article>
+          <article class="card reveal">
+            <span class="tag">Lebih lengkap</span><h3 style="margin-top:16px">Custom</h3>
+            <div class="price">Rp50.000 <small>/ mulai</small></div>
+            <p>Katalog atau website komunitas dengan kebutuhan yang disepakati bersama.</p>
+          </article>
+        </div>
+        <p style="color:var(--muted);font-size:12px;margin-top:17px">Catatan: harga belum termasuk domain berbayar atau layanan pihak ketiga. Tidak ada biaya tersembunyi; semua biaya dibicarakan terlebih dahulu.</p>
+      </div>
+    </section>
+
+    <section id="portfolio">
+      <div class="container">
+        <div class="section-head reveal">
+          <div><span class="eyebrow">Contoh konsep</span><h2>Ide tampilan website.</h2></div>
+          <p>Ini adalah contoh konsep desain untuk menunjukkan jenis website yang bisa dibuat, bukan proyek klien sungguhan.</p>
+        </div>
+        <div class="grid">
+          <article class="card portfolio-card reveal">
+            <div class="mock"><div class="mock-window"><div class="mock-bar"></div><div style="font-weight:800;font-size:17px">Kopi Sudut</div><div class="mock-line"></div><div class="mock-line short"></div><div class="mock-button"></div></div></div>
+            <div class="portfolio-info"><h3>Menu kedai kopi</h3><p>Konsep halaman menu dan informasi kedai.</p></div>
+          </article>
+          <article class="card portfolio-card reveal">
+            <div class="mock"><div class="mock-window"><div class="mock-bar"></div><div style="font-weight:800;font-size:17px">Pixel Community</div><div class="mock-line"></div><div class="mock-line short"></div><div class="mock-button"></div></div></div>
+            <div class="portfolio-info"><h3>Komunitas gaming</h3><p>Konsep halaman komunitas dan tautan sosial.</p></div>
+          </article>
+          <article class="card portfolio-card reveal">
+            <div class="mock"><div class="mock-window"><div class="mock-bar"></div><div style="font-weight:800;font-size:17px">Studio Goods</div><div class="mock-line"></div><div class="mock-line short"></div><div class="mock-button"></div></div></div>
+            <div class="portfolio-info"><h3>Katalog produk</h3><p>Konsep katalog produk sederhana.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="tentang">
+      <div class="container about">
+        <div class="about-panel reveal">
+          <div><div class="about-logo">M</div><h3 style="margin:0">MiniWeb Studio</h3><p style="margin:5px 0 0;color:#c1c6cf;font-size:13px">Simple. Clean. Useful.</p></div>
+        </div>
+        <div class="reveal">
+          <span class="eyebrow">Tentang studio</span>
+          <h2>Solusi digital yang mudah dimulai.</h2>
+          <p>MiniWeb Studio adalah layanan pembuatan website sederhana untuk membantu usaha kecil dan komunitas memiliki kehadiran online. Kami mengutamakan komunikasi yang jelas, desain minimalis, dan tampilan yang nyaman di perangkat mobile.</p>
+          <div class="checks"><span>Desain responsif</span><span>Struktur sederhana</span><span>Harga transparan</span><span>Komunikasi jelas</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="kontak">
+      <div class="container">
+        <div class="contact-box reveal">
+          <div><span class="eyebrow">Punya ide website?</span><h2>Mari buat sesuatu yang bermanfaat.</h2><p>Ceritakan kebutuhanmu. Kami akan membahas jenis website, fitur, harga, dan waktu pengerjaan sebelum menyepakati pesanan.</p></div>
+          <a class="btn btn-primary" id="waButton" href="#" target="_blank" rel="noopener">Chat WhatsApp ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© <span id="year"></span> MiniWeb Studio. Dibuat dengan sederhana.</span>
+      <span>Website simpel, terlihat profesional.</span>
+    </div>
+  </footer>
+
+  <script>
+    // GANTI dengan nomor WhatsApp milik bisnis (kode negara + nomor, tanpa tanda + atau spasi).
+    // Contoh format Indonesia: 6281234567890
+    const WHATSAPP_NUMBER = "6281234567890";
+    const message = "Halo MiniWeb Studio, saya ingin bertanya tentang jasa pembuatan website.";
+    const waButton = document.getElementById("waButton");
+    waButton.href = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message);
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const menuBtn = document.getElementById("menuBtn");
+    const navLinks = document.getElementById("navLinks");
+    menuBtn.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuBtn.setAttribute("aria-expanded", String(isOpen));
+      menuBtn.textContent = isOpen ? "✕" : "☰";
+    });
+    navLinks.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuBtn.setAttribute("aria-expanded", "false");
+        menuBtn.textContent = "☰";
+      });
+    });
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
